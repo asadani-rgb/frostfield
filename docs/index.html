@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FrostField - Self-hosted AI video and image studio for Windows</title>
-<meta name="description" content="FrostField is a free, self-hosted AI video and image generation studio for Windows. Bring your own Higgsfield and fal.ai keys, keep your media in your own Vercel Blob storage, and download the latest installer.">
+<title>FrostField - Open Higgsfield fork for Windows | Higgsfield API video &amp; image studio</title>
+<meta name="description" content="FrostField is a free, unofficial fork of Open Higgsfield (open-higgsfield) for Windows: a self-hosted AI video and image studio for the Higgsfield API, with optional fal.ai models, a one-click installer and your own Vercel Blob storage.">
 <link rel="canonical" href="https://asadani-rgb.github.io/frostfield/">
 <!-- Optional: Google Search Console "HTML tag" verification. Paste your code and remove the comment markers. -->
 <!-- <meta name="google-site-verification" content="PASTE-YOUR-CODE-HERE"> -->
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="FrostField - Self-hosted AI video and image studio">
-<meta property="og:description" content="Generate AI video and images on your own Windows PC with your own API keys. Free download.">
+<meta property="og:title" content="FrostField - Open Higgsfield fork for Windows">
+<meta property="og:description" content="A free, self-hosted Higgsfield API studio for Windows, built on open-higgsfield. Bring your own keys. One-click installer.">
 <meta property="og:url" content="https://asadani-rgb.github.io/frostfield/">
 <meta property="og:image" content="https://asadani-rgb.github.io/frostfield/screenshots/01-studio.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -30,10 +30,70 @@
   "name": "FrostField",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Windows",
-  "description": "Self-hosted AI video and image generation studio. Bring your own Higgsfield and fal.ai API keys and Vercel Blob storage.",
+  "description": "Unofficial Windows fork of Open Higgsfield (open-higgsfield): a self-hosted AI video and image studio for the Higgsfield API, with optional fal.ai models and your own Vercel Blob storage.",
+  "keywords": "Open Higgsfield, open-higgsfield, Higgsfield API, Higgsfield desktop app, AI video generator, AI image generator, self-hosted, Windows, fal.ai",
+  "isBasedOn": "https://github.com/wide-trace/open-higgsfield",
+  "softwareVersion": "latest",
+  "author": { "@type": "Person", "name": "asadani-rgb", "url": "https://github.com/asadani-rgb" },
   "url": "https://asadani-rgb.github.io/frostfield/",
   "downloadUrl": "https://github.com/asadani-rgb/frostfield/releases/latest",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is FrostField the same as Open Higgsfield?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "FrostField is a fork of open-higgsfield. It uses the same Higgsfield API and adds a Windows installer, a storyboard-style layout, a prompt library, themes and optional fal.ai models."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is FrostField an official Higgsfield product?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. FrostField is an independent, unofficial project and isn't affiliated with or endorsed by Higgsfield, fal.ai or Vercel."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is FrostField free?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. The app is free and open source. You pay Higgsfield, fal.ai and Vercel directly for your own usage."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What do I need to run it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A Windows PC, a Higgsfield API key and your own Vercel Blob store. A fal.ai key is optional and unlocks extra models."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I run Open Higgsfield on Windows without Node.js?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. FrostField ships as a Windows installer, so you don't need to clone the repository or install Node.js to use it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I update to the newest version?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Download again from this page. The download button always points to the latest FrostField release on GitHub."
+   }
+  }
+ ]
 }
 </script>
 
@@ -242,6 +302,24 @@
   footer .wrap{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap}
   footer a{color:var(--ink)}
 
+
+  /* ---------- about + faq ---------- */
+  .about{padding:34px 36px 30px; --r:-.6deg; --pin-c:#3E6E8E; max-width:900px; margin-inline:auto}
+  .about h2{font-size:clamp(26px,3.4vw,36px); margin:10px 0 14px}
+  .about p{color:var(--ink-2); margin:0 0 12px; font-size:17px}
+  .about p strong{color:var(--ink)}
+  .about .small{font-size:14px; margin:16px 0 0; padding-top:12px; border-top:1px dashed var(--line)}
+  .faq{display:grid; grid-template-columns:repeat(2,1fr); gap:20px 26px; align-items:start}
+  .faq-item{padding:18px 20px}
+  .faq-item:nth-child(odd){--r:-.5deg}
+  .faq-item:nth-child(even){--r:.5deg}
+  .faq-item summary{cursor:pointer; font:700 18px var(--font-head); list-style:none; display:flex; justify-content:space-between; gap:12px}
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary::after{content:"+"; font:700 26px/1 var(--font-hand); color:var(--pin)}
+  .faq-item[open] summary::after{content:"\2212"}
+  .faq-item p{margin:10px 0 0; color:var(--ink-2)}
+  @media (max-width:760px){ .faq{grid-template-columns:1fr} .about{padding:28px 20px} }
+
   /* ---------- lightbox ---------- */
   dialog.lightbox{border:0; padding:14px 14px 0; background:var(--paper); border-radius:var(--radius); max-width:min(1280px, 94vw); box-shadow:0 30px 80px rgba(0,0,0,.45)}
   dialog.lightbox::backdrop{background:rgba(43,38,34,.72)}
@@ -264,6 +342,7 @@
       <a href="#storyboard">Screenshots</a>
       <a href="#features">Features</a>
       <a href="#get-started">Get started</a>
+      <a href="#faq">FAQ</a>
       <a href="https://github.com/asadani-rgb/frostfield">GitHub</a>
       <a class="btn btn-primary" data-download href="https://github.com/asadani-rgb/frostfield/releases/latest">Download</a>
     </nav>
@@ -278,7 +357,7 @@
       <div class="paper tape pitch">
         <span class="hand kicker">shot 00 - the pitch</span>
         <h1>Your own <mark>AI video &amp; image</mark> studio, running on your PC.</h1>
-        <p class="lede">FrostField is a free, self-hosted studio for generating video and images with the Higgsfield API and optional fal.ai models. You bring your own keys and storage, and your work stays in your accounts.</p>
+        <p class="lede">FrostField is a free Windows build of <strong>Open Higgsfield</strong>: a self-hosted studio for generating video and images with the Higgsfield API and optional fal.ai models. You bring your own keys and storage, and your work stays in your accounts.</p>
         <div class="cta">
           <a class="btn btn-primary" data-download href="https://github.com/asadani-rgb/frostfield/releases/latest">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
@@ -295,11 +374,25 @@
       <div class="hero-shots">
         <figure class="paper pin polaroid" style="margin:0">
           <div class="shot" data-sketch="the studio">
-            <img src="screenshots/01-studio.png" alt="FrostField studio with model list, preview monitor, timeline and settings panel" onerror="this.parentNode.classList.add('empty');this.remove()">
+            <img src="screenshots/01-studio.png" alt="FrostField, an Open Higgsfield studio for Windows, showing model list, preview monitor, timeline and settings" onerror="this.parentNode.classList.add('empty');this.remove()">
           </div>
           <figcaption>the studio, Pinboard theme</figcaption>
         </figure>
         <div class="sticky">no subscriptions, just your own API keys</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== ABOUT / OPEN HIGGSFIELD ===== -->
+  <section class="section" id="about" style="padding-top:24px">
+    <div class="wrap">
+      <div class="paper pin about">
+        <span class="label">Index card / what is it</span>
+        <h2>An Open Higgsfield fork, packaged for Windows</h2>
+        <p><strong>FrostField</strong> is built on <a href="https://github.com/wide-trace/open-higgsfield">open-higgsfield</a>, the open-source studio for the Higgsfield API. It keeps the same idea - one place to generate AI video and images from text and reference images - and adds a one-click Windows installer, a storyboard-style editing layout, a saved prompt library, extra themes and optional fal.ai models for the ones the Higgsfield API doesn't offer.</p>
+        <p>If you've been looking for an <em>Open Higgsfield desktop app</em>, a <em>Higgsfield API client for Windows</em> or a way to <em>run open-higgsfield locally without Node.js</em>, that's what FrostField is for.</p>
+        <p class="small">FrostField is an independent, unofficial project. It is not made, endorsed or supported by Higgsfield.</p>
       </div>
     </div>
   </section>
@@ -325,7 +418,7 @@
         <article class="paper tape frame">
           <div class="frame-top"><span class="label">Shot 02</span><span class="label">Models</span></div>
           <div class="shot" data-sketch="model library">
-            <img src="screenshots/02-models.png" alt="Model library listing Higgsfield and fal.ai models" loading="lazy" onerror="this.parentNode.classList.add('empty');this.remove()">
+            <img src="screenshots/02-models.png" alt="FrostField model library listing Higgsfield API and fal.ai video and image models" loading="lazy" onerror="this.parentNode.classList.add('empty');this.remove()">
           </div>
           <h3>Every model in one list</h3>
           <p>Use the Higgsfield API models, and add a fal.ai key to reach the ones Higgsfield doesn't offer.</p>
@@ -458,6 +551,24 @@
           Download FrostField
         </a>
         <span class="hand">or browse <a href="https://github.com/asadani-rgb/frostfield/releases">all releases</a></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Questions people ask</h2>
+        <span class="hand">pinned for later</span>
+      </div>
+      <div class="faq">
+        <details class="paper faq-item"><summary>Is FrostField the same as Open Higgsfield?</summary><p>FrostField is a fork of open-higgsfield. It uses the same Higgsfield API and adds a Windows installer, a storyboard-style layout, a prompt library, themes and optional fal.ai models.</p></details>
+        <details class="paper faq-item"><summary>Is FrostField an official Higgsfield product?</summary><p>No. FrostField is an independent, unofficial project and isn't affiliated with or endorsed by Higgsfield, fal.ai or Vercel.</p></details>
+        <details class="paper faq-item"><summary>Is FrostField free?</summary><p>Yes. The app is free and open source. You pay Higgsfield, fal.ai and Vercel directly for your own usage.</p></details>
+        <details class="paper faq-item"><summary>What do I need to run it?</summary><p>A Windows PC, a Higgsfield API key and your own Vercel Blob store. A fal.ai key is optional and unlocks extra models.</p></details>
+        <details class="paper faq-item"><summary>Can I run Open Higgsfield on Windows without Node.js?</summary><p>Yes. FrostField ships as a Windows installer, so you don't need to clone the repository or install Node.js to use it.</p></details>
+        <details class="paper faq-item"><summary>How do I update to the newest version?</summary><p>Download again from this page. The download button always points to the latest FrostField release on GitHub.</p></details>
       </div>
     </div>
   </section>
