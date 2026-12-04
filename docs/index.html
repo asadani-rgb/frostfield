@@ -90,7 +90,7 @@
    "name": "How do I update to the newest version?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Download again from this page. The download button always points to the latest FrostField release on GitHub."
+    "text": "Download again from this page. The download button opens the latest FrostField release on GitHub, so you always get the newest version."
    }
   }
  ]
@@ -368,7 +368,7 @@
             View on GitHub
           </a>
         </div>
-        <p class="hand dl-note">Always the newest build, straight from <a href="https://github.com/asadani-rgb/frostfield/releases">GitHub Releases</a>.</p>
+        <p class="hand dl-note">Opens the latest release on <a href="https://github.com/asadani-rgb/frostfield/releases/latest">GitHub</a>, with release notes and every file.</p>
       </div>
 
       <div class="hero-shots">
@@ -498,7 +498,7 @@
         <div class="note">
           <div class="n">1</div>
           <h3>Download</h3>
-          <p>Grab the latest Windows installer with the <a href="https://github.com/asadani-rgb/frostfield/releases/latest" data-download>download button</a>. It always points at the newest release.</p>
+          <p>Open the <a href="https://github.com/asadani-rgb/frostfield/releases/latest" data-download>latest release</a> on GitHub and download the FrostField setup file under <em>Assets</em>.</p>
         </div>
         <div class="note">
           <div class="n">2</div>
@@ -568,7 +568,7 @@
         <details class="paper faq-item"><summary>Is FrostField free?</summary><p>Yes. The app is free and open source. You pay Higgsfield, fal.ai and Vercel directly for your own usage.</p></details>
         <details class="paper faq-item"><summary>What do I need to run it?</summary><p>A Windows PC, a Higgsfield API key and your own Vercel Blob store. A fal.ai key is optional and unlocks extra models.</p></details>
         <details class="paper faq-item"><summary>Can I run Open Higgsfield on Windows without Node.js?</summary><p>Yes. FrostField ships as a Windows installer, so you don't need to clone the repository or install Node.js to use it.</p></details>
-        <details class="paper faq-item"><summary>How do I update to the newest version?</summary><p>Download again from this page. The download button always points to the latest FrostField release on GitHub.</p></details>
+        <details class="paper faq-item"><summary>How do I update to the newest version?</summary><p>Download again from this page. The download button opens the latest FrostField release on GitHub, so you always get the newest version.</p></details>
       </div>
     </div>
   </section>
@@ -588,18 +588,18 @@
 </dialog>
 
 <script>
-/* ---- Always link to the newest release ----
-   Asks GitHub for the latest published release and points every [data-download]
-   link at its installer, whatever the version number in the file name.
-   If GitHub can't be reached, links fall back to /releases/latest. */
+/* ---- Latest release info ----
+   Every [data-download] link opens the latest release page on GitHub
+   (/releases/latest), where visitors pick the file to download.
+   This script only reads the latest release to show its version, size and date
+   on the buttons. If GitHub can't be reached, the buttons still work. */
 (function () {
   var REPO = "asadani-rgb/frostfield";
   var FALLBACK = "https://github.com/" + REPO + "/releases/latest";
-  var KEY = "ff-latest-release";
+  var KEY = "ff-latest-release-v2";
 
   function apply(info) {
     if (!info || !info.url) return;
-    document.querySelectorAll("[data-download]").forEach(function (a) { a.href = info.url; });
     var bits = [];
     if (info.version) bits.push("v" + info.version);
     if (info.size) bits.push(info.size);
