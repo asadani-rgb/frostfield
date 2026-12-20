@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FrostField - Open Higgsfield fork for Windows | Higgsfield API video &amp; image studio</title>
-<meta name="description" content="FrostField is a free, unofficial fork of Open Higgsfield (open-higgsfield) for Windows: a self-hosted AI video and image studio for the Higgsfield API, with optional fal.ai models, a one-click installer and your own Vercel Blob storage.">
+<title>FrostField - Open Higgsfield fork for Windows &amp; Mac | Higgsfield video &amp; image studio</title>
+<meta name="description" content="FrostField is a free, unofficial fork of Open Higgsfield (open-higgsfield) for Windows and Mac: a self-hosted AI video and image studio that renders with your higgsfield.ai subscription or the Higgsfield API, with optional fal.ai models, a one-click installer and your own Vercel Blob storage.">
 <link rel="canonical" href="https://asadani-rgb.github.io/frostfield/">
 <!-- Optional: Google Search Console "HTML tag" verification. Paste your code and remove the comment markers. -->
 <!-- <meta name="google-site-verification" content="PASTE-YOUR-CODE-HERE"> -->
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="FrostField - Open Higgsfield fork for Windows">
-<meta property="og:description" content="A free, self-hosted Higgsfield API studio for Windows, built on open-higgsfield. Bring your own keys. One-click installer.">
+<meta property="og:title" content="FrostField - Open Higgsfield fork for Windows &amp; Mac">
+<meta property="og:description" content="A free, self-hosted Higgsfield studio for Windows and Mac, built on open-higgsfield. Render with your higgsfield.ai plan or your own API key.">
 <meta property="og:url" content="https://asadani-rgb.github.io/frostfield/">
 <meta property="og:image" content="https://asadani-rgb.github.io/frostfield/screenshots/01-studio.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -29,9 +29,9 @@
   "@type": "SoftwareApplication",
   "name": "FrostField",
   "applicationCategory": "MultimediaApplication",
-  "operatingSystem": "Windows",
-  "description": "Unofficial Windows fork of Open Higgsfield (open-higgsfield): a self-hosted AI video and image studio for the Higgsfield API, with optional fal.ai models and your own Vercel Blob storage.",
-  "keywords": "Open Higgsfield, open-higgsfield, Higgsfield API, Higgsfield desktop app, AI video generator, AI image generator, self-hosted, Windows, fal.ai",
+  "operatingSystem": "Windows, macOS",
+  "description": "Unofficial Windows and Mac fork of Open Higgsfield (open-higgsfield): a self-hosted AI video and image studio that renders with your higgsfield.ai subscription or the Higgsfield API, with optional fal.ai models and your own Vercel Blob storage.",
+  "keywords": "Open Higgsfield, open-higgsfield, Higgsfield API, Higgsfield desktop app, AI video generator, AI image generator, self-hosted, Windows, macOS, Mac, Higgsfield subscription, fal.ai",
   "isBasedOn": "https://github.com/wide-trace/open-higgsfield",
   "softwareVersion": "latest",
   "author": { "@type": "Person", "name": "asadani-rgb", "url": "https://github.com/asadani-rgb" },
@@ -50,7 +50,7 @@
    "name": "Is FrostField the same as Open Higgsfield?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "FrostField is a fork of open-higgsfield. It uses the same Higgsfield API and adds a Windows installer, a storyboard-style layout, a prompt library, themes and optional fal.ai models."
+    "text": "FrostField is a fork of open-higgsfield. It adds a Windows installer, a Mac build, rendering with your higgsfield.ai subscription, a storyboard-style layout, a prompt library, themes and optional fal.ai models."
    }
   },
   {
@@ -66,7 +66,7 @@
    "name": "Is FrostField free?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes. The app is free and open source. You pay Higgsfield, fal.ai and Vercel directly for your own usage."
+    "text": "Yes. The app is free and open source. Renders use your own higgsfield.ai plan credits or Higgsfield API balance, and you pay fal.ai and Vercel directly for your own usage."
    }
   },
   {
@@ -74,7 +74,23 @@
    "name": "What do I need to run it?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "A Windows PC, a Higgsfield API key and your own Vercel Blob store. A fal.ai key is optional and unlocks extra models."
+    "text": "A Windows PC or an Apple Silicon Mac, a higgsfield.ai subscription or a Higgsfield API key, and your own Vercel Blob store for uploads. A fal.ai key is optional and unlocks extra models."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I use my higgsfield.ai subscription instead of an API key?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. In the key window, set Render with to higgsfield.ai subscription and sign in on Higgsfield's own page. Renders then use your plan credits. Models your plan doesn't include are shown in red and render with your API key instead. Unlimited and free generations only work on the higgsfield.ai website."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is there a Mac version?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Each release has a Mac build for Apple Silicon (M-series) Macs next to the Windows installer."
    }
   },
   {
@@ -82,7 +98,7 @@
    "name": "Can I run Open Higgsfield on Windows without Node.js?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes. FrostField ships as a Windows installer, so you don't need to clone the repository or install Node.js to use it."
+    "text": "Yes. FrostField ships as a Windows installer and a Mac app, so you don't need to clone the repository or install Node.js to use it."
    }
   },
   {
@@ -237,6 +253,13 @@
   .frame:nth-child(2){--r:1deg; --tape:var(--sky); --tr:4deg}
   .frame:nth-child(3){--r:.8deg; --tape:var(--rose)}
   .frame:nth-child(4){--r:-.9deg; --tape:var(--sage); --tr:2deg}
+  .frame.wide{grid-column:1/-1; display:grid; grid-template-columns:1.7fr 1fr; gap:6px 30px; align-items:center; --r:-.6deg; --tape:var(--mustard); --tr:-3deg}
+  .frame.wide .frame-top{grid-column:1/-1}
+  .frame.wide .shot{grid-row:2 / span 2}
+  .frame.wide h3{margin-top:0; align-self:end}
+  .frame.wide p{align-self:start}
+  @media (max-width:900px){ .frame.wide{grid-template-columns:1fr} .frame.wide .shot{grid-row:auto} .frame.wide h3{margin-top:14px} }
+  .cta .btn-os{min-width:0}
   .frame-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:10px}
   .frame h3{font-size:22px; margin-top:14px}
   .frame p{margin:6px 0 0; color:var(--ink-2)}
@@ -357,28 +380,32 @@
       <div class="paper tape pitch">
         <span class="hand kicker">shot 00 - the pitch</span>
         <h1>Your own <mark>AI video &amp; image</mark> studio, running on your PC.</h1>
-        <p class="lede">FrostField is a free Windows build of <strong>Open Higgsfield</strong>: a self-hosted studio for generating video and images with the Higgsfield API and optional fal.ai models. You bring your own keys and storage, and your work stays in your accounts.</p>
+        <p class="lede">FrostField is a free Windows and Mac build of <strong>Open Higgsfield</strong>: a self-hosted studio for generating video and images with your <strong>higgsfield.ai subscription</strong> or the Higgsfield API, plus optional fal.ai models. You bring your own plan, keys and storage, and your work stays in your accounts.</p>
         <div class="cta">
           <a class="btn btn-primary" data-download href="https://github.com/asadani-rgb/frostfield/releases/latest">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
             <span class="dl-text">Download for Windows<span class="dl-meta" data-dl-meta>Latest release</span></span>
+          </a>
+          <a class="btn btn-primary btn-os" data-download href="https://github.com/asadani-rgb/frostfield/releases/latest">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            <span class="dl-text">Download for Mac<span class="dl-meta" data-dl-meta-mac>Apple Silicon</span></span>
           </a>
           <a class="btn btn-ghost" href="https://github.com/asadani-rgb/frostfield">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
             View on GitHub
           </a>
         </div>
-        <p class="hand dl-note">Opens the latest release on <a href="https://github.com/asadani-rgb/frostfield/releases/latest">GitHub</a>, with release notes and every file.</p>
+        <p class="hand dl-note">Both open the latest release on <a href="https://github.com/asadani-rgb/frostfield/releases/latest">GitHub</a> - grab the Setup zip for Windows or the Mac zip.</p>
       </div>
 
       <div class="hero-shots">
         <figure class="paper pin polaroid" style="margin:0">
           <div class="shot" data-sketch="the studio">
-            <img src="screenshots/01-studio.jpg" alt="FrostField, an Open Higgsfield studio for Windows, showing model list, preview monitor, timeline and settings" onerror="this.parentNode.classList.add('empty');this.remove()">
+            <img src="screenshots/01-studio.jpg" alt="FrostField, an Open Higgsfield studio for Windows and Mac, in subscription mode with API-only models marked in red" onerror="this.parentNode.classList.add('empty');this.remove()">
           </div>
-          <figcaption>the studio, Pinboard theme</figcaption>
+          <figcaption>the studio, subscription mode</figcaption>
         </figure>
-        <div class="sticky">no subscriptions, just your own API keys</div>
+        <div class="sticky">use your Higgsfield plan, your API key, or both</div>
       </div>
     </div>
   </section>
@@ -389,9 +416,9 @@
     <div class="wrap">
       <div class="paper pin about">
         <span class="label">Index card / what is it</span>
-        <h2>An Open Higgsfield fork, packaged for Windows</h2>
-        <p><strong>FrostField</strong> is built on <a href="https://github.com/wide-trace/open-higgsfield">open-higgsfield</a>, the open-source studio for the Higgsfield API. It keeps the same idea - one place to generate AI video and images from text and reference images - and adds a one-click Windows installer, a storyboard-style editing layout, a saved prompt library, extra themes and optional fal.ai models for the ones the Higgsfield API doesn't offer.</p>
-        <p>If you've been looking for an <em>Open Higgsfield desktop app</em>, a <em>Higgsfield API client for Windows</em> or a way to <em>run open-higgsfield locally without Node.js</em>, that's what FrostField is for.</p>
+        <h2>An Open Higgsfield fork, packaged for Windows and Mac</h2>
+        <p><strong>FrostField</strong> is built on <a href="https://github.com/wide-trace/open-higgsfield">open-higgsfield</a>, the open-source studio for the Higgsfield API. It keeps the same idea - one place to generate AI video and images from text and reference images - and adds a one-click Windows installer, a Mac build for Apple Silicon, rendering with your higgsfield.ai subscription, a storyboard-style editing layout, a saved prompt library, extra themes and optional fal.ai models for the ones the Higgsfield API doesn't offer.</p>
+        <p>If you've been looking for an <em>Open Higgsfield desktop app</em>, a <em>Higgsfield client for Windows or Mac</em>, a way to <em>use your Higgsfield subscription outside the website</em> or a way to <em>run open-higgsfield locally without Node.js</em>, that's what FrostField is for.</p>
         <p class="small">FrostField is an independent, unofficial project. It is not made, endorsed or supported by Higgsfield.</p>
       </div>
     </div>
@@ -408,38 +435,47 @@
       <div class="board">
         <article class="paper tape frame">
           <div class="frame-top"><span class="label">Shot 01</span><span class="label">Studio</span></div>
-          <div class="shot" data-sketch="studio view">
-            <img src="screenshots/01-studio.jpg" alt="Studio view: model list, preview monitor, timeline and settings" loading="lazy" onerror="this.parentNode.classList.add('empty');this.remove()">
+          <div class="shot" data-sketch="studio view, subscription mode">
+            <img src="screenshots/01-studio.jpg" alt="Studio view in subscription mode: model list, preview monitor, runs grid and settings" loading="lazy" onerror="this.parentNode.classList.add('empty');this.remove()">
           </div>
           <h3>An editing-suite layout</h3>
-          <p>Models on the left, the monitor and timeline in the centre, and every setting in the inspector on the right.</p>
+          <p>Models on the left, the monitor and runs in the centre, and every setting in the inspector on the right.</p>
         </article>
 
         <article class="paper tape frame">
           <div class="frame-top"><span class="label">Shot 02</span><span class="label">Models</span></div>
-          <div class="shot" data-sketch="model library">
-            <img src="screenshots/02-models.jpg" alt="FrostField model library listing Higgsfield API and fal.ai video and image models" loading="lazy" onerror="this.parentNode.classList.add('empty');this.remove()">
+          <div class="shot" data-sketch="API-only models in red">
+            <img src="screenshots/02-models.jpg" alt="Model list in subscription mode, with models that need the Higgsfield API marked API in red" loading="lazy" onerror="this.parentNode.classList.add('empty');this.remove()">
           </div>
-          <h3>Every model in one list</h3>
-          <p>Use the Higgsfield API models, and add a fal.ai key to reach the ones Higgsfield doesn't offer.</p>
+          <h3>Plan or API, at a glance</h3>
+          <p>In subscription mode, models your plan doesn't cover turn red with an API tag and render with your API key instead.</p>
         </article>
 
         <article class="paper tape frame">
-          <div class="frame-top"><span class="label">Shot 03</span><span class="label">Prompt history</span></div>
+          <div class="frame-top"><span class="label">Shot 03</span><span class="label">Subscription</span></div>
+          <div class="shot" data-sketch="render with your plan">
+            <img src="screenshots/03-subscription.jpg" alt="Key window with Render with set to higgsfield.ai subscription and a Sign in to Higgsfield button" loading="lazy" onerror="this.parentNode.classList.add('empty');this.remove()">
+          </div>
+          <h3>Render with your plan</h3>
+          <p>Switch to higgsfield.ai subscription and sign in on Higgsfield's own page. FrostField never sees your password.</p>
+        </article>
+
+        <article class="paper tape frame">
+          <div class="frame-top"><span class="label">Shot 04</span><span class="label">Prompt history</span></div>
           <div class="shot" data-sketch="prompt history">
-            <img src="screenshots/03-history.jpg" alt="Saved prompt history library" loading="lazy" onerror="this.parentNode.classList.add('empty');this.remove()">
+            <img src="screenshots/04-history.jpg" alt="Saved prompt history library" loading="lazy" onerror="this.parentNode.classList.add('empty');this.remove()">
           </div>
           <h3>Prompts worth keeping</h3>
           <p>A saved prompt library lives in the app folder, so you can reuse what worked and delete what didn't.</p>
         </article>
 
-        <article class="paper tape frame">
-          <div class="frame-top"><span class="label">Shot 04</span><span class="label">Themes</span></div>
+        <article class="paper tape frame wide">
+          <div class="frame-top"><span class="label">Shot 05</span><span class="label">Themes</span></div>
           <div class="shot" data-sketch="themes">
-            <img src="screenshots/04-themes.jpg" alt="FrostField theme options including Pinboard and Shot Desk" loading="lazy" onerror="this.parentNode.classList.add('empty');this.remove()">
+            <img src="screenshots/05-themes.jpg" alt="FrostField themes side by side: Pinboard, Shot Desk, Bisk and Dark" loading="lazy" onerror="this.parentNode.classList.add('empty');this.remove()">
           </div>
           <h3>Make the desk yours</h3>
-          <p>Switch between themes like Pinboard and Shot Desk to suit how you like to work.</p>
+          <p>Five themes - Pinboard, Shot Desk, Bisk, Light and Dark - so the studio looks the way you like to work.</p>
         </article>
       </div>
     </div>
@@ -456,7 +492,7 @@
         <div class="paper pin card">
           <div class="icon" style="background:#FCE7A4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg></div>
           <h3>Video and images</h3>
-          <p>Generate from text prompts or reference images with the models the Higgsfield API exposes.</p>
+          <p>Generate from text prompts or reference images with the models in your Higgsfield plan or the Higgsfield API.</p>
         </div>
         <div class="paper pin card">
           <div class="icon" style="background:#D9E8D3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="4"/></svg></div>
@@ -470,13 +506,13 @@
         </div>
         <div class="paper pin card">
           <div class="icon" style="background:#F6D9D0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="5"/><path d="m11.5 11.5 9-9M17 6l3 3M15 8l2 2"/></svg></div>
-          <h3>Bring your own keys</h3>
-          <p>Credentials are set up locally on your machine. Nothing is shared with a hosted backend.</p>
+          <h3>Your plan or your keys</h3>
+          <p>Render with your higgsfield.ai subscription, your API key, or both. Keys stay on your machine and sign-in happens on Higgsfield's page.</p>
         </div>
         <div class="paper pin card">
           <div class="icon" style="background:#FCE7A4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
           <h3>Self-hosted</h3>
-          <p>Runs locally as a web app with a one-step Windows installer, with no vendor lock-in.</p>
+          <p>Runs locally as a web app, with a one-step Windows installer and a Mac build for Apple Silicon.</p>
         </div>
         <div class="paper pin card">
           <div class="icon" style="background:#D9E8D3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></div>
@@ -498,17 +534,17 @@
         <div class="note">
           <div class="n">1</div>
           <h3>Download</h3>
-          <p>Open the <a href="https://github.com/asadani-rgb/frostfield/releases/latest" data-download>latest release</a> on GitHub and download the FrostField setup file under <em>Assets</em>.</p>
+          <p>Open the <a href="https://github.com/asadani-rgb/frostfield/releases/latest" data-download>latest release</a> on GitHub. Under <em>Assets</em>, take the Setup zip for Windows or the Mac zip for an Apple Silicon Mac.</p>
         </div>
         <div class="note">
           <div class="n">2</div>
           <h3>Install</h3>
-          <p>Unzip it and run the FrostField setup. If Windows SmartScreen appears, choose <em>More info</em> then <em>Run anyway</em>.</p>
+          <p>Unzip it. On Windows, run the setup - if SmartScreen appears, choose <em>More info</em> then <em>Run anyway</em>. On a Mac, open FrostField from the zip.</p>
         </div>
         <div class="note">
           <div class="n">3</div>
-          <h3>Add your keys</h3>
-          <p>Create your own Vercel Blob store, then enter your <code>HIGGSFIELD_API_KEY</code> and <code>BLOB_READ_WRITE_TOKEN</code> on first run.</p>
+          <h3>Sign in or add keys</h3>
+          <p>In the key window, sign in with your higgsfield.ai subscription or paste your <code>HIGGSFIELD_API_KEY</code>, then add your own <code>BLOB_READ_WRITE_TOKEN</code>.</p>
         </div>
         <div class="note">
           <div class="n">4</div>
@@ -522,7 +558,8 @@
         <table>
           <thead><tr><th>Variable</th><th>Needed</th><th>What it does</th></tr></thead>
           <tbody>
-            <tr><td><code>HIGGSFIELD_API_KEY</code></td><td><span class="tag req">Required</span></td><td>Authenticates generation requests to Higgsfield</td></tr>
+            <tr><td>higgsfield.ai sign-in</td><td><span class="tag req">This or the key</span></td><td>Subscription mode: renders use your plan credits</td></tr>
+            <tr><td><code>HIGGSFIELD_API_KEY</code></td><td><span class="tag req">This or sign-in</span></td><td>API mode, and the red models in subscription mode</td></tr>
             <tr><td><code>BLOB_READ_WRITE_TOKEN</code></td><td><span class="tag req">Required</span></td><td>Connects to your own Vercel Blob container for uploads</td></tr>
             <tr><td><code>FAL_KEY</code></td><td><span class="tag opt">Optional</span></td><td>Enables fal.ai models</td></tr>
           </tbody>
@@ -537,7 +574,8 @@
       <div class="paper pin know">
         <h3>Good to know</h3>
         <ul>
-          <li><strong>Your accounts, your bill.</strong> Generation usage is billed by Higgsfield, fal.ai and Vercel directly to your own accounts.</li>
+          <li><strong>Your accounts, your bill.</strong> Renders use your own higgsfield.ai plan credits or Higgsfield API balance. fal.ai and Vercel bill you directly.</li>
+          <li><strong>Unlimited stays on the website.</strong> Unlimited and free generations from your Higgsfield plan only work on higgsfield.ai, so renders in FrostField use plan credits.</li>
           <li><strong>Everyone sets up their own storage.</strong> Each user needs their own Vercel Blob store and API keys.</li>
           <li><strong>Updates are easy.</strong> Download again from this page whenever a new release is out.</li>
           <li><strong>Open source.</strong> The code and every past release are on <a href="https://github.com/asadani-rgb/frostfield">GitHub</a>.</li>
@@ -545,7 +583,7 @@
       </div>
       <div class="paper tape final">
         <h3>Ready to roll?</h3>
-        <p data-dl-meta-long>Get the latest FrostField build for Windows.</p>
+        <p data-dl-meta-long>Get the latest FrostField build for Windows and Mac.</p>
         <a class="btn btn-primary" data-download href="https://github.com/asadani-rgb/frostfield/releases/latest">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
           Download FrostField
@@ -563,11 +601,13 @@
         <span class="hand">pinned for later</span>
       </div>
       <div class="faq">
-        <details class="paper faq-item"><summary>Is FrostField the same as Open Higgsfield?</summary><p>FrostField is a fork of open-higgsfield. It uses the same Higgsfield API and adds a Windows installer, a storyboard-style layout, a prompt library, themes and optional fal.ai models.</p></details>
+        <details class="paper faq-item"><summary>Is FrostField the same as Open Higgsfield?</summary><p>FrostField is a fork of open-higgsfield. It adds a Windows installer, a Mac build, rendering with your higgsfield.ai subscription, a storyboard-style layout, a prompt library, themes and optional fal.ai models.</p></details>
         <details class="paper faq-item"><summary>Is FrostField an official Higgsfield product?</summary><p>No. FrostField is an independent, unofficial project and isn't affiliated with or endorsed by Higgsfield, fal.ai or Vercel.</p></details>
-        <details class="paper faq-item"><summary>Is FrostField free?</summary><p>Yes. The app is free and open source. You pay Higgsfield, fal.ai and Vercel directly for your own usage.</p></details>
-        <details class="paper faq-item"><summary>What do I need to run it?</summary><p>A Windows PC, a Higgsfield API key and your own Vercel Blob store. A fal.ai key is optional and unlocks extra models.</p></details>
-        <details class="paper faq-item"><summary>Can I run Open Higgsfield on Windows without Node.js?</summary><p>Yes. FrostField ships as a Windows installer, so you don't need to clone the repository or install Node.js to use it.</p></details>
+        <details class="paper faq-item"><summary>Is FrostField free?</summary><p>Yes. The app is free and open source. Renders use your own higgsfield.ai plan credits or Higgsfield API balance, and you pay fal.ai and Vercel directly for your own usage.</p></details>
+        <details class="paper faq-item"><summary>What do I need to run it?</summary><p>A Windows PC or an Apple Silicon Mac, a higgsfield.ai subscription or a Higgsfield API key, and your own Vercel Blob store for uploads. A fal.ai key is optional and unlocks extra models.</p></details>
+        <details class="paper faq-item"><summary>Can I use my higgsfield.ai subscription instead of an API key?</summary><p>Yes. In the key window, set <em>Render with</em> to <em>higgsfield.ai subscription</em> and sign in on Higgsfield's own page. Renders then use your plan credits. Models your plan doesn't include are shown in red and render with your API key instead. Unlimited and free generations only work on the higgsfield.ai website.</p></details>
+        <details class="paper faq-item"><summary>Is there a Mac version?</summary><p>Yes. Each release has a Mac build for Apple Silicon (M-series) Macs next to the Windows installer.</p></details>
+        <details class="paper faq-item"><summary>Can I run Open Higgsfield on Windows without Node.js?</summary><p>Yes. FrostField ships as a Windows installer and a Mac app, so you don't need to clone the repository or install Node.js to use it.</p></details>
         <details class="paper faq-item"><summary>How do I update to the newest version?</summary><p>Download again from this page. The download button opens the latest FrostField release on GitHub, so you always get the newest version.</p></details>
       </div>
     </div>
@@ -596,7 +636,7 @@
 (function () {
   var REPO = "asadani-rgb/frostfield";
   var FALLBACK = "https://github.com/" + REPO + "/releases/latest";
-  var KEY = "ff-latest-release-v2";
+  var KEY = "ff-latest-release-v3";
 
   function apply(info) {
     if (!info || !info.url) return;
@@ -607,7 +647,10 @@
     var short = bits.join(" · ");
     document.querySelectorAll("[data-dl-meta]").forEach(function (el) { if (short) el.textContent = short; });
     document.querySelectorAll("[data-dl-meta-long]").forEach(function (el) {
-      if (info.version) el.textContent = "Version " + info.version + (info.date ? ", released " + info.date : "") + ", for Windows.";
+      if (info.version) el.textContent = "Version " + info.version + (info.date ? ", released " + info.date : "") + ", for Windows and Mac.";
+    });
+    document.querySelectorAll("[data-dl-meta-mac]").forEach(function (el) {
+      if (info.macSize) el.textContent = "Apple Silicon · " + info.macSize;
     });
   }
 
@@ -618,13 +661,15 @@
     .then(function (rel) {
       var assets = rel.assets || [];
       var pick = assets.find(function (a) { return /setup.*\.(exe|zip|msi)$/i.test(a.name); })
-              || assets.find(function (a) { return /\.(exe|zip|msi)$/i.test(a.name); });
+              || assets.find(function (a) { return /\.(exe|msi)$/i.test(a.name); });
+      var mac = assets.find(function (a) { return /mac.*\.(zip|dmg)$/i.test(a.name); });
       var fromName = pick && (pick.name.match(/(\d+(?:\.\d+)+)/) || [])[1];
       var fromTag = (rel.tag_name || "").replace(/^v/i, "");
       var info = {
         url: pick ? pick.browser_download_url : FALLBACK,
         version: fromName || fromTag || "",
         size: pick ? (pick.size / 1048576).toFixed(0) + " MB" : "",
+        macSize: mac ? (mac.size / 1048576).toFixed(0) + " MB" : "",
         date: rel.published_at ? new Date(rel.published_at).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : ""
       };
       try { sessionStorage.setItem(KEY, JSON.stringify(info)); } catch (e) {}
